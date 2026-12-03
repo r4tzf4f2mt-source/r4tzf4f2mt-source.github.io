@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearth &amp; Field — Autumn Reserve Pre-order</title>
+<style>
+  /* =========================================================
+     Tokens - single source of truth (design-aesthetics-book 3.2)
+     Brand: Hearth & Field (artisan food). Palette kept from v1;
+     no gradients, no shadows, no serif, one focal point.
+     ========================================================= */
+  :root{
+    --ink:#1d1d1f;
+    --ink-soft:#3a3a3c;
+    --muted:#6e6e73;
+    --line:#e5e5e7;
+    --paper:#ffffff;
+    --fill:#f5f5f7;
+    --green:#2f4a35;
+    --amber:#9a5a12;
+    --amber-fill:#faf3e8;
+    --focus:#9a5a12;
+
+    --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+    --radius:14px; --pill:999px;
+    --wrap:1160px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,
+      "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:var(--paper);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    font-size:17px;
+  }
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--s3)}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:4px}
+  ::selection{background:var(--amber-fill);color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+  /* typography scale */
+  .eyebrow{
+    display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;
+    font-weight:600;color:var(--amber);margin-bottom:var(--s2);
+  }
+  h1{
+    font-size:clamp(2.6rem,5.6vw,4.25rem);line-height:1.06;letter-spacing:-.04em;
+    font-weight:600;margin-bottom:var(--s3);
+  }
+  h2{
+    font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.03em;
+    font-weight:600;margin-bottom:var(--s2);
+  }
+  h3{font-size:1.125rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+  .lede{font-size:1.25rem;color:var(--muted);max-width:34em;line-height:1.6}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:20;background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:var(--s3)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:1.0625rem;text-decoration:none}
+  .brand-mark{width:30px;height:30px;background:var(--green);border-radius:9px;display:grid;place-items:center;flex-shrink:0}
+  .brand-mark svg{width:18px;height:18px}
+  .nav-links{display:flex;gap:var(--s3);font-size:.9375rem;color:var(--muted)}
+  .nav-links a{text-decoration:none;transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    background:var(--ink);color:#fff;text-decoration:none;padding:10px 20px;
+    border-radius:var(--pill);font-size:.9375rem;font-weight:500;white-space:nowrap;
+    transition:background .15s;
+  }
+  .nav-cta:hover{background:var(--ink-soft)}
+  @media(max-width:760px){
+    .nav{flex-wrap:wrap;padding-top:var(--s2);padding-bottom:var(--s2);gap:var(--s2)}
+    .nav-links{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:var(--s2);font-size:.875rem}
+  }
+
+  /* hero */
+  .hero{padding:var(--s6) 0 var(--s5)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:var(--s4)}.hero{padding:var(--s5) 0 var(--s4)}}
+  .batch{
+    display:inline-flex;align-items:center;gap:var(--s1);background:var(--amber-fill);
+    color:var(--amber);padding:7px 14px;border-radius:var(--pill);
+    font-size:.8125rem;font-weight:600;margin-bottom:var(--s4);
+  }
+  .batch svg{width:15px;height:15px}
+  .hero-actions{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin-top:var(--s4)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);
+    padding:14px 26px;border-radius:var(--pill);font-weight:500;font-size:.9375rem;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--ink-soft)}
+  .btn-text{color:var(--ink);padding-left:0;padding-right:0;border-bottom:1px solid var(--ink);border-radius:0}
+  .btn-text:hover{color:var(--amber);border-color:var(--amber)}
+  .facts{list-style:none;display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5);font-size:.875rem;color:var(--muted)}
+  .facts li{display:flex;align-items:center;gap:var(--s1)}
+  .facts li+li::before{content:"·";color:var(--line);margin-right:var(--s2)}
+
+  /* product panel - flat fill, no shadow, no gradient */
+  .product-panel{background:var(--fill);border-radius:var(--radius);padding:var(--s4);display:grid;place-items:center}
+  .jar{width:100%;max-width:320px;height:auto;display:block}
+  .panel-caption{font-size:.8125rem;color:var(--muted);text-align:left;width:100%;margin-top:var(--s2)}
+
+  /* section frame */
+  section{padding:var(--s6) 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:40em;margin-bottom:var(--s5)}
+  .sec-head p{color:var(--muted);font-size:1.0625rem}
+  .fill-band{background:var(--fill)}
+
+  /* specs */
+  .spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+  @media(max-width:900px){.spec-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.spec-grid{grid-template-columns:1fr}}
+  .spec{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3)}
+  .spec-no{font-size:.75rem;letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums;display:block;margin-bottom:var(--s4)}
+  .spec h3{margin-bottom:var(--s1)}
+  .spec p{font-size:.9375rem;color:var(--muted);line-height:1.55}
+
+  /* story */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center}
+  @media(max-width:900px){.story-grid{grid-template-columns:1fr}}
+  .story-art{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s4)}
+  .story-art svg{width:100%;height:auto;display:block}
+  .story-copy p{color:var(--ink-soft);margin-bottom:var(--s2)}
+  .quote{border-left:2px solid var(--amber);padding:var(--s1) 0 var(--s1) var(--s3);margin-top:var(--s4);color:var(--ink);font-weight:500}
+
+  /* delivery */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{border-top:1px solid var(--ink);padding-top:var(--s3)}
+  .step-no{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums;display:block;margin-bottom:var(--s2)}
+  .step h3{margin-bottom:var(--s1)}
+  .step p{font-size:.9375rem;color:var(--muted)}
+  .note{
+    margin-top:var(--s5);border-left:2px solid var(--amber);background:var(--amber-fill);
+    padding:var(--s3);font-size:.9375rem;color:var(--ink-soft);
+  }
+  .note strong{color:var(--ink)}
+
+  /* form */
+  .form-band{background:var(--ink);color:#fff;border-top:1px solid var(--ink)}
+  .form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--s5);align-items:start}
+  @media(max-width:900px){.form-grid{grid-template-columns:1fr;gap:var(--s4)}}
+  .form-intro .eyebrow{color:#e6c79d}
+  .form-intro h2{color:#fff}
+  .form-intro p{color:#c7c7cc}
+  .form-intro ul{list-style:none;display:grid;gap:var(--s2);margin-top:var(--s4);font-size:.9375rem;color:#e8e8ed}
+  .form-intro li span{color:#a9a9ae;margin-right:var(--s2)}
+  .form-card{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:var(--s4)}
+  .form-card h3{margin-bottom:var(--s1)}
+  .form-card .sub{color:var(--muted);font-size:.875rem;margin-bottom:var(--s4)}
+  .req{color:var(--amber)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+  @media(max-width:560px){.row{grid-template-columns:1fr}.form-card{padding:var(--s3)}}
+  .field{margin-bottom:var(--s3)}
+  label{display:block;font-size:.875rem;font-weight:600;margin-bottom:var(--s1)}
+  input,select,textarea{
+    width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+    font:inherit;font-size:.9375rem;color:var(--ink);background:var(--paper);
+    transition:border-color .15s;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+  textarea{resize:vertical;min-height:88px}
+  .err{display:none;margin-top:var(--s1);font-size:.8125rem;color:var(--ink);border-left:2px solid var(--amber);padding-left:var(--s2)}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--amber)}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.8125rem;color:var(--muted);margin:var(--s2) 0 var(--s4)}
+  .consent input{width:17px;height:17px;margin-top:3px;flex-shrink:0;accent-color:var(--green)}
+  .btn-block{width:100%}
+  .status{
+    display:none;margin-top:var(--s3);border-left:2px solid var(--green);
+    background:var(--fill);padding:var(--s3);font-size:.875rem;color:var(--ink);
+  }
+  .status.show{display:block}
+  .foot-note{font-size:.75rem;color:var(--muted);margin-top:var(--s3);text-align:left}
+
+  /* footer */
+  footer{padding:var(--s4) 0;background:var(--ink);color:#a1a1a6;font-size:.8125rem;border-top:1px solid #3a3a3c}
+  .foot-grid{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;align-items:center}
+  .foot-brand{color:#fff;font-weight:600;display:flex;align-items:center;gap:var(--s1)}
+  .foot-brand svg{width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c5-3 7-7 7-11a7 7 0 0 0-14 0c0 4 2 8 7 11Z"/><path d="M12 21V9"/><path d="M12 14c2-1 3-3 3-5"/><path d="M12 17c-2-1-3-3-3-5"/></svg>
+      </span>
+      Hearth &amp; Field
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#product">The product</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#preorder">Pre-order</a>
+    </nav>
+    <a href="#preorder" class="nav-cta">Reserve a jar</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="border-top:0">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Small-batch pantry · Autumn 2026</span>
+        <h1>Autumn<br>Reserve.</h1>
+        <p class="lede">Wildflower honey and slow-smoked chillies, made in small batches. Sweet first, then warm. A limited run of 400 jars.</p>
+        <div class="batch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          400 jars in this batch
+        </div>
+        <div class="hero-actions">
+          <a href="#preorder" class="btn btn-primary">Pre-order your jar</a>
+          <a href="#product" class="btn btn-text">See what's inside →</a>
+        </div>
+        <ul class="facts">
+          <li>Made in small batches</li>
+          <li>No artificial additives</li>
+          <li>Chilled nationwide delivery</li>
+        </ul>
+      </div>
+      <div class="product-panel">
+        <svg class="jar" viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a 280 gram jar of Autumn Reserve honey and chilli preserve">
+          <ellipse cx="170" cy="356" rx="104" ry="13" fill="#7b6038" opacity=".12"/>
+          <rect x="102" y="46" width="136" height="40" rx="10" fill="#2f4a35"/>
+          <rect x="102" y="58" width="136" height="5" fill="#243b2a" opacity=".35"/>
+          <rect x="118" y="82" width="104" height="18" rx="5" fill="#d9c19a"/>
+          <rect x="88" y="96" width="164" height="244" rx="26" fill="#faf6ed" stroke="#fff" stroke-width="2"/>
+          <path d="M96 190 Q170 176 244 190 L244 314 Q244 332 226 332 L114 332 Q96 332 96 314 Z" fill="#d98a2e"/>
+          <g fill="#8f2f18" opacity=".7">
+            <ellipse cx="132" cy="230" rx="6" ry="3" transform="rotate(25 132 230)"/>
+            <ellipse cx="196" cy="250" rx="7" ry="3" transform="rotate(-20 196 250)"/>
+            <ellipse cx="158" cy="285" rx="5" ry="2.5" transform="rotate(40 158 285)"/>
+            <ellipse cx="212" cy="300" rx="6" ry="3" transform="rotate(15 212 300)"/>
+          </g>
+          <rect x="104" y="132" width="132" height="102" rx="9" fill="#fff" stroke="#e5e5e7"/>
+          <text x="170" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6e6e73" letter-spacing="2">HEARTH &amp; FIELD</text>
+          <line x1="126" y1="165" x2="214" y2="165" stroke="#e5e5e7"/>
+          <text x="170" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#1d1d1f">Autumn</text>
+          <text x="170" y="210" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#1d1d1f">Reserve</text>
+          <text x="170" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#6e6e73" letter-spacing="1">WILDFLOWER HONEY · CHILLI</text>
+          <path d="M104 116 Q96 210 104 320" stroke="#fff" stroke-opacity=".5" stroke-width="7" fill="none" stroke-linecap="round"/>
+        </svg>
+        <p class="panel-caption">280 g glass jar · Batch AE-26</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section id="product">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What's inside</span>
+        <h2>Simple ingredients, carefully made.</h2>
+        <p>Every jar is hand-filled, labelled and numbered as part of the Autumn batch.</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec"><span class="spec-no">01 / INGREDIENT</span><h3>Wildflower honey</h3><p>Raw and unfiltered, gathered from local hives in late summer.</p></div>
+        <div class="spec"><span class="spec-no">02 / INGREDIENT</span><h3>Smoked chilli</h3><p>Slow-smoked red chillies for gentle warmth, not heat.</p></div>
+        <div class="spec"><span class="spec-no">03 / FORMAT</span><h3>280 g jar</h3><p>Reusable glass, hand-labelled with its batch number.</p></div>
+        <div class="spec"><span class="spec-no">04 / SHELF LIFE</span><h3>12 months</h3><p>Best before twelve months from the date on the lid.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="fill-band">
+    <div class="wrap story-grid">
+      <div class="story-art">
+        <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of honeycomb and chilli">
+          <g fill="none" stroke="#b58437" stroke-width="2">
+            <path d="M60 190l30-52h60l30 52-30 52H90z"/><path d="M150 190l30-52h60l30 52-30 52h-60z"/>
+            <path d="M105 102l30-52h60l30 52-30 52h-60z"/><path d="M195 102l30-52h60l30 52-30 52h-60z"/>
+          </g>
+          <path d="M300 250c18-40 46-62 88-70-16 40-44 62-88 70Z" fill="#9c3220"/>
+          <path d="M292 256c14-28 34-44 62-52" stroke="#5c7a4d" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M330 232c8-18 20-30 38-38" stroke="#6f8a57" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="story-copy">
+        <span class="eyebrow">Our small batch</span>
+        <h2>Made by two people, in a kitchen you could visit.</h2>
+        <p>Hearth &amp; Field began as a weekend stall at the Saturday market. We still make everything by hand, in batches small enough to taste before we seal each jar.</p>
+        <p>Autumn Reserve started with a question from a regular customer: could we put our chilli and our honey in the same jar? Two seasons of testing later, this is the answer.</p>
+        <p class="quote">"We made 400 jars. When they're gone, we'll make another 400."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section id="delivery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Delivery &amp; pre-order</span>
+        <h2>How your jar reaches you.</h2>
+        <p>Pre-orders open now. Jars are packed and dispatched together in mid-December.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-no">STEP 01</span><h3>Reserve your jar</h3><p>Send the form below with your quantity and city. No payment is taken yet.</p></div>
+        <div class="step"><span class="step-no">STEP 02</span><h3>We confirm by email</h3><p>Within two working days we confirm availability, price and dispatch date.</p></div>
+        <div class="step"><span class="step-no">STEP 03</span><h3>Packed and chilled</h3><p>Jars leave us in insulated packaging and arrive within one to three working days.</p></div>
+      </div>
+      <p class="note"><strong>Delivery note.</strong> We ship to mainland China. Chilled delivery is included for orders of two jars or more; a single jar adds CNY 12. A tracking number is emailed on dispatch.</p>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section class="form-band" id="preorder">
+    <div class="wrap form-grid">
+      <div class="form-intro">
+        <span class="eyebrow">Limited batch</span>
+        <h2>Reserve your Autumn Reserve.</h2>
+        <p>Tell us what you need and we will reply with availability and a final quote. This enquiry form does not take payment.</p>
+        <ul>
+          <li><span>01</span> Reply within two working days</li>
+          <li><span>02</span> No payment until you confirm</li>
+          <li><span>03</span> 400 jars in this batch</li>
+        </ul>
+      </div>
+
+      <form class="form-card" id="orderForm" novalidate>
+        <h3>Pre-order enquiry</h3>
+        <p class="sub">Fields marked <span class="req">*</span> are required.</p>
+
+        <div class="row">
+          <div class="field" data-field="name">
+            <label for="name">Your name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="e.g. Lin Wei" required aria-describedby="err-name">
+            <span class="err" id="err-name" role="alert"></span>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">Email address <span class="req">*</span></label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required aria-describedby="err-email">
+            <span class="err" id="err-email" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" data-field="qty">
+            <label for="qty">Number of jars <span class="req">*</span></label>
+            <select id="qty" name="qty" required aria-describedby="err-qty">
+              <option value="">Select quantity</option>
+              <option>1 jar</option><option>2 jars</option><option>3 jars</option>
+              <option>4–6 jars</option><option>More than 6</option>
+            </select>
+            <span class="err" id="err-qty" role="alert"></span>
+          </div>
+          <div class="field" data-field="city">
+            <label for="city">Delivery city <span class="req">*</span></label>
+            <input id="city" name="city" type="text" placeholder="e.g. Chengdu" required aria-describedby="err-city">
+            <span class="err" id="err-city" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Anything else we should know?</label>
+          <textarea id="notes" name="notes" placeholder="Gift message, delivery timing, questions about ingredients..."></textarea>
+        </div>
+
+        <div class="field" data-field="consent">
+          <label class="consent">
+            <input type="checkbox" id="consent" required aria-describedby="err-consent">
+            <span>I agree that Hearth &amp; Field may use these details to reply to my enquiry. This is a front-end prototype; no data is sent or stored.</span>
+          </label>
+          <span class="err" id="err-consent" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Send my enquiry</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <p class="foot-note">Front-end demonstration. The form validates locally and does not transmit data.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><path d="M12 21c5-3 7-7 7-11a7 7 0 0 0-14 0c0 4 2 8 7 11Z"/></svg>
+      Hearth &amp; Field
+    </div>
+    <div>Small-batch pantry · Autumn Reserve 2026 · Front-end prototype</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const form = document.getElementById('orderForm');
+  const status = document.getElementById('status');
+  const rules = [
+    { key: 'name',    msg: 'Add your name so we can reply to you.' },
+    { key: 'email',   msg: 'Add an email address so we can reply to you.',
+      check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || 'Check the email format, e.g. name@example.com.' },
+    { key: 'qty',     msg: "Choose how many jars you'd like." },
+    { key: 'city',    msg: 'Add the city we should deliver to.' },
+    { key: 'consent', msg: 'Tick the box to agree we can use these details to reply.', check: () => true }
+  ];
+
+  function setError(key, message) {
+    const field = form.querySelector('[data-field="' + key + '"]');
+    field.classList.toggle('invalid', Boolean(message));
+    field.querySelector('.err').textContent = message || '';
+  }
+
+  function validate() {
+    let firstInvalid = null;
+    rules.forEach(rule => {
+      const input = document.getElementById(rule.key);
+      const value = rule.key === 'consent' ? input.checked : input.value.trim();
+      let message = '';
+      if (!value) message = rule.msg;
+      else if (typeof rule.check === 'function') {
+        const result = rule.check(value);
+        if (result !== true) message = result;
+      }
+      setError(rule.key, message);
+      if (message && !firstInvalid) firstInvalid = input;
+    });
+    return firstInvalid;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = 'status';
+    status.textContent = '';
+    const firstInvalid = validate();
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+    const name = document.getElementById('name').value.trim();
+    const qty = document.getElementById('qty').value;
+    const city = document.getElementById('city').value.trim();
+    status.textContent = 'Thank you, ' + name + '. Your enquiry for ' + qty + ' to ' + city +
+      ' passed local validation. This is a front-end demo, so nothing was sent; in the live version we would reply within two working days.';
+    status.className = 'status show';
+    form.reset();
+  });
+
+  rules.forEach(rule => {
+    const input = document.getElementById(rule.key);
+    input.addEventListener('input', () => setError(rule.key, ''));
+    input.addEventListener('change', () => setError(rule.key, ''));
+  });
+})();
+</script>
+
+</body>
+</html>
